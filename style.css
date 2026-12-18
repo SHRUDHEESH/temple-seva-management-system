@@ -1,0 +1,1197 @@
+
+/* =========================================
+   1. MAIN COLOURS & VARIABLES
+   ========================================= */
+
+:root {
+    --navy: #142c50;
+    --blue: #1769ef;
+    --pale: #edf4fd;
+    --line: #dce5f0;
+    --text: #1a2b45;
+    --muted: #66758b;
+    --green: #078a61;
+
+    --receipt-border: #444;
+    --receipt-radius: 14px;
+    --receipt-row-height: 48px;
+}
+
+/* =========================================
+   2. BASIC WEBSITE
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f7fc;
+    color: var(--text);
+    font-family: Arial, "Noto Sans Kannada", sans-serif;
+    font-size: 15px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 4%;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+}
+
+.temple-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff2d9;
+    color: #b77810;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+}
+
+.temple-title {
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--navy);
+}
+
+.temple-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+nav {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--navy);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background: var(--pale);
+}
+
+/* =========================================
+   3. PAGE LAYOUT
+   ========================================= */
+
+.page {
+    max-width: 1400px;
+    margin: 26px auto;
+    padding: 0 22px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 0 0 8px;
+    color: var(--navy);
+}
+
+h2 {
+    font-size: 22px;
+    margin: 0 0 18px;
+    color: var(--navy);
+}
+
+h3 {
+    font-size: 18px;
+    margin: 22px 0 10px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 5px 20px #16345b0a;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    gap: 20px;
+}
+
+.info-strip {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.info-strip > div {
+    background: #f3f7fd;
+    border-radius: 9px;
+    padding: 13px;
+    flex: 1;
+}
+
+.info-strip span,
+.today-card span,
+.total-box span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.info-strip strong {
+    font-size: 15px;
+}
+
+/* =========================================
+   4. INPUTS AND BUTTONS
+   ========================================= */
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+select,
+input {
+    font: inherit;
+    font-size: 15px;
+    border: 1px solid #cbd7e6;
+    border-radius: 8px;
+    padding: 12px;
+    background: white;
+    color: var(--text);
+    min-width: 0;
+    width: 100%;
+}
+
+.add-row {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+.add-row > select {
+    flex: 1;
+}
+
+.button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.secondary {
+    background: #eef3fa;
+    color: var(--navy);
+    border: 1px solid #d7e1ee;
+}
+
+.full {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* =========================================
+   5. SEARCHABLE SEVA FIELD
+   ========================================= */
+
+.seva-search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.seva-search-wrap input {
+    width: 100%;
+}
+
+.seva-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    max-height: 280px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.seva-suggestions[hidden] {
+    display: none !important;
+}
+
+.seva-suggestion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    background: white;
+    color: #222;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.seva-suggestion:last-child {
+    border-bottom: 0;
+}
+
+.seva-suggestion:hover,
+.seva-suggestion:focus {
+    background: #f0f5ff;
+    outline: none;
+}
+
+.seva-suggestion strong {
+    font-size: 15px;
+}
+
+.seva-suggestion span {
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--green);
+}
+
+.seva-suggestion-empty {
+    padding: 14px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   6. TABLES AND QUANTITY CONTROLS
+   ========================================= */
+
+.cart-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.cart-table,
+.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+}
+
+.cart-table th,
+.data-table th {
+    background: #f3f7fc;
+    text-align: left;
+    color: #4b5c73;
+    font-size: 13px;
+}
+
+.cart-table th,
+.cart-table td,
+.data-table th,
+.data-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e7edf5;
+    vertical-align: middle;
+}
+
+.cart-table td:nth-child(2) {
+    min-width: 150px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px !important;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-control button,
+.remove {
+    border: 1px solid var(--line);
+    background: #f5f8fc;
+    border-radius: 6px;
+    padding: 6px 11px;
+    cursor: pointer;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.remove {
+    color: #b42318;
+    font-size: 20px;
+}
+
+/* =========================================
+   7. TOTALS AND INFORMATION
+   ========================================= */
+
+.payment-total {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.payment-total .field {
+    width: 45%;
+    margin: 0;
+}
+
+.total-box {
+    text-align: right;
+    background: #eef7ff;
+    padding: 13px 18px;
+    border-radius: 10px;
+    min-width: 180px;
+}
+
+.total-box strong {
+    font-size: 28px;
+    color: var(--green);
+}
+
+.hint,
+.muted {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.hint {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.today-card {
+    background: #eaf3ff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    min-width: 150px;
+}
+
+.today-card strong {
+    display: block;
+    font-size: 28px;
+    color: var(--blue);
+}
+
+.today-card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+/* =========================================
+   8. MINI RECEIPT AND RECENT RECEIPTS
+   ========================================= */
+
+.mini-receipt {
+    border: 1px dashed #c9d3df;
+    border-radius: 8px;
+    padding: 18px 12px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.4;
+    background: #fffdf9;
+}
+
+.mini-receipt p {
+    margin: 5px 0;
+}
+
+.mini-receipt .kannada {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mini-receipt .temple-kannada {
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.mini-receipt .temple-english {
+    font-weight: 800;
+}
+
+.mini-receipt hr {
+    border: 0;
+    border-top: 1px solid #999;
+    margin: 12px 0;
+}
+
+.seva-title {
+    display: block;
+    font-size: 20px;
+    margin: 10px;
+}
+
+.recent-list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 14px;
+}
+
+.recent-list small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.recent-list b {
+    white-space: nowrap;
+}
+
+/* =========================================
+   9. MESSAGES AND SEARCH
+   ========================================= */
+
+.flash {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.flash.error {
+    background: #fff0f0;
+    color: #a61b1b;
+}
+
+.flash.success {
+    background: #eaf8f1;
+    color: #087443;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.search-row input {
+    flex: 1;
+}
+
+.data-table a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.small {
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+/* =========================================
+   10. RECEIPT PAGE
+   ========================================= */
+
+.receipt-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.sheet {
+    position: relative;
+    display: block;
+    width: 100%;
+    background: #e9edf2;
+    padding: 18px;
+    border: 1px solid #d4dbe4;
+    overflow: auto;
+}
+
+.receipt-copy {
+    background: white;
+    color: #111;
+    border: 1px solid var(--receipt-border);
+    border-radius: var(--receipt-radius);
+    padding: 12px;
+    font-family: Arial, "Noto Sans Kannada", sans-serif;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* RECEIPT HEADER */
+
+.receipt-header {
+    position: relative;
+    text-align: center;
+    line-height: 1.35;
+    font-size: 12px;
+}
+
+/* TEMPLE EMBLEM */
+
+.temple-emblem {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+    z-index: 2;
+}
+
+/* TEMPLE HEADINGS */
+
+.govt-kannada {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 2px 0;
+}
+
+.temple-kn {
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.temple-en {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 3px 0;
+}
+
+.receipt-title {
+    text-align: center;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    font-weight: 800;
+    font-size: 19px;
+    padding: 6px;
+    margin: 8px -10px;
+}
+
+/* RECEIPT DETAILS */
+
+.receipt-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px;
+    font-size: 13px;
+    padding: 6px 0 10px;
+}
+
+.receipt-meta div {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.receipt-meta span {
+    color: #333;
+}
+
+.receipt-meta b {
+    font-weight: 700;
+}
+
+.receipt-meta.stacked {
+    grid-template-columns: 1fr;
+}
+
+/* =========================================
+   11. RECEIPT TABLE
+   ========================================= */
+
+.receipt-items {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: 20px;
+    font-weight: bold;
+    border: 1px solid #555;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.receipt-items th,
+.receipt-items td {
+    border-right: 1px solid #555;
+    border-bottom: 1px solid #555;
+    padding: 6px 4px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.receipt-items th {
+    font-weight: 800;
+}
+
+.receipt-items th:last-child,
+.receipt-items td:last-child {
+    border-right: 0;
+}
+
+.receipt-items tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* COLUMN WIDTHS */
+
+.receipt-items th:nth-child(1),
+.receipt-items td:nth-child(1) {
+    width: 13%;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.receipt-items th:nth-child(2),
+.receipt-items td:nth-child(2) {
+    width: 34%;
+}
+
+.receipt-items th:nth-child(3),
+.receipt-items td:nth-child(3) {
+    width: 12%;
+}
+
+.receipt-items th:nth-child(4),
+.receipt-items td:nth-child(4) {
+    width: 19%;
+}
+
+.receipt-items th:nth-child(5),
+.receipt-items td:nth-child(5) {
+    width: 22%;
+}
+
+/* CODE COLUMN */
+
+.receipt-items th.code-col,
+.receipt-items td.code-col {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    text-align: center;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.receipt-items td:nth-child(2) {
+    text-align: left;
+    padding-left: 4px;
+}
+
+.blank-row td {
+    height: var(--receipt-row-height);
+}
+
+/* =========================================
+   12. BILINGUAL SEVA NAMES
+   ========================================= */
+
+.bilingual-seva {
+    line-height: 1.5;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.seva-kannada {
+    font-family: "Noto Sans Kannada", "Tunga", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   13. RECEIPT TOTAL AND FOOTER
+   ========================================= */
+
+.receipt-total {
+    border: 1px solid #555;
+    border-top: 0;
+    padding: 8px 5px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.receipt-total strong {
+    white-space: nowrap;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.payment-line {
+    display: flex;
+    gap: 10px;
+    padding: 10px 5px;
+    border-bottom: 1px solid #555;
+    font-size: 13px;
+}
+
+.payment-line strong {
+    font-weight: 800;
+}
+
+.receipt-copy footer {
+    text-align: center;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 9px 2px;
+    border-bottom: 1px solid #555;
+}
+
+.receipt-number-bottom {
+    font-weight: 700;
+    font-size: 13px;
+    padding-top: 5px;
+}
+
+.print-note {
+    margin: 14px 0;
+    color: var(--muted);
+}
+
+/* =========================================
+   14. RESPONSIVE WEBSITE
+   ========================================= */
+
+@media screen and (max-width: 800px) {
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sheet {
+        overflow-x: auto;
+    }
+
+    .info-strip {
+        flex-wrap: wrap;
+    }
+
+    .payment-total {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .payment-total .field {
+        width: 100%;
+    }
+
+    nav {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   15. PRINT SETTINGS
+   EPSON LX-310
+   CONTINUOUS PAPER: 9.5 x 5.5 INCHES
+   LANDSCAPE - ONE RECEIPT PER SECTION
+   ========================================= */
+
+/* =========================================
+   15. PRINT SETTINGS
+   Epson LX-310
+   Paper: 9.5 x 5.5 inches
+   Receipt: rotated 90 degrees clockwise
+   ========================================= */
+
+
+/* =========================================
+   15. PRINT SETTINGS
+   EPSON LX-310
+   CONTINUOUS PAPER: 9.5 x 5.5 INCHES
+   RECEIPT ROTATED 90 DEGREES CLOCKWISE
+   NO EXTRA PAGE SPACE
+   ========================================= */
+
+
+/* =========================================
+   15. PRINT SETTINGS
+   EPSON LX-310
+   PAPER: 9.5 x 5.5 INCHES
+   RECEIPT ROTATED 90 DEGREES CLOCKWISE
+   REDUCED BOTTOM SPACE
+   ========================================= */
+
+/* =========================================
+   15. PRINT SETTINGS
+   PRINTER: EPSON LX-310
+   PAPER: 9.5 x 5.5 INCHES
+   ROTATION: 90 DEGREES CLOCKWISE
+   SINGLE RECEIPT
+   REDUCE UNNECESSARY BOTTOM SPACE
+   ========================================= */
+
+/* =========================================
+   EPSON LX-310 PRINT SETTINGS
+   PAPER: 21 CM x 13 CM
+   LANDSCAPE PAPER
+   RECEIPT ROTATED 90 DEGREES CLOCKWISE
+   ========================================= */
+
+@media print {
+
+    @page {
+        size: 21cm 13cm;
+        margin: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        width: 21cm !important;
+        height: 13cm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        background: white !important;
+    }
+
+    .topbar,
+    .page-heading,
+    .receipt-actions,
+    .print-note,
+    .no-print {
+        display: none !important;
+    }
+
+    .page {
+        position: relative !important;
+        width: 21cm !important;
+        height: 13cm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .sheet {
+        position: relative !important;
+        width: 21cm !important;
+        height: 13cm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        overflow: hidden !important;
+        background: white !important;
+    }
+
+    /* HIDE SECOND RECEIPT */
+
+    .small-copy {
+        display: none !important;
+    }
+
+    /* MAIN RECEIPT */
+
+    .large-copy {
+        position: absolute !important;
+
+        width: 13cm !important;
+        height: 21cm !important;
+        min-width: 13cm !important;
+        min-height: 21cm !important;
+        max-width: 13cm !important;
+        max-height: 21cm !important;
+
+        top: 0 !important;
+        left: 0 !important;
+
+        margin: 0 !important;
+        padding: 4mm 3mm !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+
+        transform-origin: top left !important;
+        transform: translateX(21cm) rotate(90deg) !important;
+
+        overflow: hidden !important;
+
+        border: 1px solid #444 !important;
+        border-radius: 2mm !important;
+
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* OM SYMBOL */
+
+    .large-copy::before {
+        content: "ॐ" !important;
+        position: absolute !important;
+        top: 1mm !important;
+        left: 0 !important;
+        width: 100% !important;
+        text-align: center !important;
+        font-size: 18pt !important;
+        font-weight: bold !important;
+        line-height: 1 !important;
+    }
+
+    .large-copy::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    /* HEADER */
+
+    .receipt-header {
+        position: relative !important;
+        width: 100% !important;
+        text-align: center !important;
+        font-size: 9pt !important;
+        line-height: 1.3 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .temple-emblem {
+        position: absolute !important;
+        top: 1mm !important;
+        left: 1mm !important;
+        width: 15mm !important;
+        height: 15mm !important;
+        object-fit: contain !important;
+    }
+
+    .govt-kannada {
+        font-size: 9.5pt !important;
+        margin: 1mm 0 !important;
+        font-weight: bold !important;
+    }
+
+    .temple-kn {
+        font-size: 11pt !important;
+        margin-top: 3mm !important;
+        font-weight: bold !important;
+    }
+
+    .temple-en {
+        font-size: 10pt !important;
+        margin: 1mm 0 !important;
+        font-weight: bold !important;
+    }
+
+    /* RECEIPT TITLE */
+
+    .receipt-title {
+        width: calc(100% + 6mm) !important;
+        margin: 2mm -3mm !important;
+        padding: 1.5mm !important;
+        font-size: 12pt !important;
+        text-align: center !important;
+        border-top: 1px solid #444 !important;
+        border-bottom: 1px solid #444 !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* RECEIPT DETAILS */
+
+    .receipt-meta {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 2mm !important;
+        width: 100% !important;
+        padding: 1mm 0 2mm !important;
+        font-size: 9pt !important;
+        flex-shrink: 0 !important;
+    }
+
+    .receipt-meta.stacked {
+        grid-template-columns: 1fr !important;
+    }
+
+    .receipt-meta div {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 1mm !important;
+    }
+
+    /* RECEIPT TABLE */
+
+    .receipt-items {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        font-size: 12pt !important;
+        font-weight: bold !important;
+        border: 1px solid #555 !important;
+        border-radius: 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .receipt-items th,
+    .receipt-items td {
+        font-size: 12pt !important;
+        font-weight: bold !important;
+        padding: 2mm 0.8mm !important;
+        border: 1px solid #555 !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+        overflow-wrap: anywhere !important;
+        line-height: 1.3 !important;
+    }
+
+    .receipt-items th:nth-child(1),
+    .receipt-items td:nth-child(1) {
+        width: 13% !important;
+        white-space: nowrap !important;
+    }
+
+    .receipt-items th:nth-child(2),
+    .receipt-items td:nth-child(2) {
+        width: 34% !important;
+    }
+
+    .receipt-items th:nth-child(3),
+    .receipt-items td:nth-child(3) {
+        width: 12% !important;
+    }
+
+    .receipt-items th:nth-child(4),
+    .receipt-items td:nth-child(4) {
+        width: 19% !important;
+    }
+
+    .receipt-items th:nth-child(5),
+    .receipt-items td:nth-child(5) {
+        width: 22% !important;
+    }
+
+    .receipt-items td:nth-child(2) {
+        text-align: left !important;
+        padding-left: 2mm !important;
+    }
+
+    /* TOTAL */
+
+    .receipt-total {
+        border: 1px solid #555 !important;
+        border-top: 0 !important;
+        padding: 2mm !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        gap: 2mm !important;
+        font-size: 10pt !important;
+        flex-shrink: 0 !important;
+    }
+
+    .receipt-total strong {
+        font-size: 11pt !important;
+        white-space: nowrap !important;
+    }
+
+    /* PAYMENT */
+
+    .payment-line {
+        display: flex !important;
+        gap: 2mm !important;
+        padding: 2.5mm 1mm !important;
+        border-bottom: 1px solid #555 !important;
+        font-size: 9pt !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* FOOTER */
+
+    .receipt-copy footer {
+        text-align: center !important;
+        font-weight: bold !important;
+        font-size: 9pt !important;
+        padding: 2.5mm 1mm !important;
+        border-bottom: 1px solid #555 !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* RECEIPT NUMBER - LAST CONTENT */
+
+    .receipt-number-bottom {
+        font-weight: bold !important;
+        font-size: 9pt !important;
+        padding: 2mm 0 0 !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+    }
+}
